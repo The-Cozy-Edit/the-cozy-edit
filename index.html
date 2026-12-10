@@ -1,138 +1,696 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Cozy Edit | Curated Home Decor, Fashion & Lifestyle Finds</title>
+  <title>The Cozy Edit — Curated Fashion, Decor &amp; Aesthetic Finds</title>
+  <meta name="description" content="Welcome to The Cozy Edit! We curate the most beautiful and cozy finds so you don't have to — from stylish fashion wear and wardrobe staples to warm home decor and lifestyle essentials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f3ee;
-      --card: #fffdfa;
-      --accent: #a67c5e;
-      --text: #2d2622;
-      --muted: #73665e;
-      --border: #e5dcd3;
+      --bg: #F6F0E8;
+      --surface: #EFE4D7;
+      --card: #FFFBF6;
+      --ink: #3B2A22;
+      --ink-soft: #5E4A3E;
+      --muted: #6B5444;
+      --accent: #9C4F32;
+      --accent-soft: #8A5A44;
+      --gold-soft: #E2B79C;
+      --border: #E2D3C3;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      text-align: center;
-      padding: 64px 20px 44px;
-      border-bottom: 1px solid var(--border);
-      background: var(--card);
-    }
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-size: 2.3rem;
-      letter-spacing: 0.04em;
-      margin-bottom: 12px;
-    }
-    .subtitle {
-      max-width: 580px;
+    a { color: var(--ink); text-decoration: none; transition: color 0.2s ease, transform 0.2s ease, background 0.2s ease; }
+    a:hover { color: var(--accent); }
+
+    /* Header */
+    .site-header {
+      max-width: 1240px;
       margin: 0 auto;
-      color: var(--muted);
-      font-size: 1.05rem;
+      padding: 24px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
-    main {
-      max-width: 880px;
-      margin: 44px auto;
-      padding: 0 20px;
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    .brand-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--border);
+    }
+    .brand-logo {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--ink);
+    }
+    .brand-logo span {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .btn-dark:hover {
+      background: var(--accent);
+      color: #FFF8F1;
+    }
+
+    /* Centered Editorial Typography Hero (No Images) */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 68px 32px 96px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(46px, 6.2vw, 82px);
+      line-height: 1.04;
+      letter-spacing: -0.8px;
+      max-width: 840px;
+    }
+    .hero h1 span {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-divider {
+      width: 64px;
+      height: 1.5px;
+      background: var(--gold-soft);
+      margin: 2px auto;
+    }
+    .hero-desc {
+      max-width: 620px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 32px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFF8F1;
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .btn-primary:hover {
+      background: #844027;
+      color: #FFF8F1;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 32px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Curated Collections (formerly Boards) */
+    .collections-section {
+      background: var(--surface);
+      padding: 92px 32px;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
       gap: 20px;
       margin-bottom: 44px;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(38px, 4.5vw, 52px);
+      line-height: 1.06;
+      margin-top: 8px;
     }
-    .card h2 {
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .disclosure-box {
-      background: var(--card);
-      border-left: 4px solid var(--accent);
-      padding: 20px 24px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-    footer {
-      text-align: center;
-      padding: 32px 20px 48px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-      margin-top: 52px;
-    }
-    footer a {
-      color: var(--accent);
-      text-decoration: none;
+    .section-title span { font-style: italic; }
+    .text-link {
+      font-size: 15px;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
       font-weight: 500;
     }
-    footer a:hover { text-decoration: underline; }
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .collection-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .collection-card:hover .collection-thumb img {
+      transform: scale(1.02);
+    }
+    .collection-thumb {
+      aspect-ratio: 2 / 3;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FFFBF6;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 22px rgba(59, 42, 34, 0.06);
+    }
+    .collection-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFBF6;
+      transition: transform 0.35s ease;
+    }
+    .collection-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+    }
+    .collection-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Featured Edits / Pins */
+    .pins-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 92px 32px;
+    }
+    .pins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 26px;
+      margin-top: 44px;
+    }
+    .pin-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pin-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(59, 42, 34, 0.08);
+    }
+    .pin-img-wrap {
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      background: #FFFBF6;
+      border-bottom: 1px solid var(--border);
+    }
+    .pin-img-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .pin-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .pin-tag {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pin-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .pin-note {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .center-cta {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 48px;
+    }
+
+    /* About with Circular Brand Logo */
+    .about-section {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 92px 32px;
+    }
+    .about-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 56px;
+    }
+    .about-logo-frame {
+      flex: 0 0 320px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #FFFBF6;
+      border: 4px solid rgba(226, 183, 156, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+      margin: 0 auto;
+    }
+    .about-logo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .about-copy {
+      flex: 1 1 420px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .about-eyebrow {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .about-copy h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(36px, 4vw, 48px);
+      line-height: 1.1;
+    }
+    .about-copy h2 span {
+      font-style: italic;
+      color: var(--gold-soft);
+    }
+    .about-text {
+      font-size: 17.5px;
+      line-height: 1.75;
+      color: #EFE4D7;
+    }
+    .about-sig {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 28px;
+      color: var(--gold-soft);
+    }
+
+    /* Community CTA */
+    .community-section {
+      padding: 88px 32px 48px;
+    }
+    .community-box {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 56px 40px;
+      border-radius: 28px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+    .community-box h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(34px, 4vw, 44px);
+      line-height: 1.1;
+    }
+    .community-box h2 span { font-style: italic; }
+    .community-box p {
+      max-width: 500px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    /* Disclosure */
+    .disclosure-wrap {
+      max-width: 800px;
+      margin: 0 auto 72px;
+      padding: 0 32px;
+    }
+    .disclosure-note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 22px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 32px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .footer-brand span { font-style: italic; font-weight: 500; }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .about-logo-frame {
+        flex: 0 0 250px;
+        width: 250px;
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header, .hero, .collections-section, .pins-section, .about-section, .community-section, .site-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .hero { padding-top: 44px; padding-bottom: 68px; }
+      .community-box { padding: 40px 24px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="tag">Curated Lifestyle &amp; Aesthetic Finds</div>
-    <h1>THE COZY EDIT</h1>
-    <p class="subtitle">
-      Thoughtfully curated home decor, warm lighting, fashion staples, and everyday aesthetic essentials for modern spaces.
-    </p>
+
+  <!-- NAV -->
+  <header class="site-header">
+    <a href="#top" class="brand-wrap">
+      <img src="images/cozy-edit-logo.jpg" alt="The Cozy Edit Logo" class="brand-avatar" />
+      <span class="brand-logo">The Cozy <span>Edit</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#collections">Collections</a>
+      <a href="#pins">Latest Pins</a>
+      <a href="#about">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+    <div>
+      <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="btn-dark">
+        Follow on Pinterest
+      </a>
+    </div>
   </header>
 
-  <main>
-    <div class="grid">
-      <div class="card">
-        <h2>Home &amp; Room Decor</h2>
-        <p>Minimalist ceramics, ambient lamps, and cozy textures designed to elevate bedrooms, study desks, and living corners.</p>
-      </div>
-      <div class="card">
-        <h2>Wardrobe &amp; Style</h2>
-        <p>Timeless dresses, everyday accessories, and effortless seasonal pieces selected for comfort and clean aesthetics.</p>
-      </div>
-      <div class="card">
-        <h2>Curated Desk &amp; Gifts</h2>
-        <p>Functional organizers, aesthetic stationery, and thoughtful gift ideas vetted for quality and design.</p>
-      </div>
-    </div>
-
-    <div class="disclosure-box">
-      <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Product recommendations shared across The Cozy Edit channels and social media may include affiliate links at no extra cost to you.
-    </div>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 The Cozy Edit. All rights reserved.</p>
-    <p style="margin-top: 8px;">
-      <a href="index.html">Home</a> &nbsp;&bull;&nbsp;
-      <a href="privacy.html">Privacy Policy</a> &nbsp;&bull;&nbsp;
-      <a href="mailto:thecozyedit.contact@gmail.com">Contact</a>
+  <!-- CENTERED EDITORIAL HERO (Text-Only, Clean & Balanced) -->
+  <section id="top" class="hero">
+    <p class="eyebrow">Fashion &middot; Home Decor &middot; Aesthetic Finds</p>
+    <h1>Soft light, stylish staples &amp; finds that feel like <span>a warm hug.</span></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">
+      Welcome to The Cozy Edit! ☕🤎 We curate the most beautiful and cozy finds so you don't have to. From stylish fashion wear and wardrobe staples to warm home decor and lifestyle essentials, you'll find it all here. 👗✨
     </p>
+    <div class="hero-cta">
+      <a href="https://whatsapp.com/channel/0029VbCjTNu3gvWjGH51pW1Y" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Join WhatsApp Channel
+      </a>
+      <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="btn-outline">
+        Explore on Pinterest
+      </a>
+    </div>
+  </section>
+
+  <!-- CURATED COLLECTIONS (Renamed from Boards; 4 distinct uncropped 2:3 images) -->
+  <section id="collections" class="collections-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Explore by aesthetic</p>
+          <h2 class="section-title">Curated <span>collections</span></h2>
+        </div>
+        <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="text-link">
+          Browse all collections on Pinterest &rarr;
+        </a>
+      </div>
+
+      <div class="collections-grid">
+        <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="collection-card">
+          <div class="collection-thumb">
+            <img src="images/casual-chic-collection.jpg" alt="Casual Chic Outfits Collection" />
+          </div>
+          <div>
+            <div class="collection-name">Casual Chic Outfits</div>
+            <div class="collection-sub">Everyday layering, denim &amp; effortless style</div>
+          </div>
+        </a>
+
+        <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="collection-card">
+          <div class="collection-thumb">
+            <img src="images/sunset-lamp-decor.jpg" alt="Cozy Room & Lighting Collection" />
+          </div>
+          <div>
+            <div class="collection-name">Cozy Room &amp; Lighting</div>
+            <div class="collection-sub">Sunset lamps, warm corners &amp; dreamy decor</div>
+          </div>
+        </a>
+
+        <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="collection-card">
+          <div class="collection-thumb">
+            <img src="images/skinside-ice-roller.jpg" alt="Self-Care & Glow Collection" />
+          </div>
+          <div>
+            <div class="collection-name">Self-Care &amp; Glow</div>
+            <div class="collection-sub">Morning skincare rituals &amp; beauty tools</div>
+          </div>
+        </a>
+
+        <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="collection-card">
+          <div class="collection-thumb">
+            <img src="images/infinity-bracelet.jpg" alt="Dainty Accessories Collection" />
+          </div>
+          <div>
+            <div class="collection-name">Dainty Accessories</div>
+            <div class="collection-sub">Everyday sparkle, bracelets &amp; timeless details</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST PINS (4 completely distinct images from Collections) -->
+  <section id="pins" class="pins-section">
+    <div style="text-align: center;">
+      <p class="eyebrow">Fresh on the feed</p>
+      <h2 class="section-title">Latest <span>pins</span></h2>
+    </div>
+
+    <div class="pins-grid">
+      <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="pin-card">
+        <div class="pin-img-wrap">
+          <img src="images/winter-wool-coord.jpg" alt="Winter Wool Blend Co-ord Set" />
+        </div>
+        <div class="pin-body">
+          <span class="pin-tag">Winter Edit &bull; #Ad</span>
+          <div class="pin-title">Wool-Blend Striped High-Neck Co-ord Set</div>
+          <p class="pin-note">Soft knit sweater paired with relaxed wide-leg trousers for cozy outings.</p>
+        </div>
+      </a>
+
+      <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="pin-card">
+        <div class="pin-img-wrap">
+          <img src="images/cotton-embroidery-coord.jpg" alt="Premium Cotton Embroidery Co-ord Set" />
+        </div>
+        <div class="pin-body">
+          <span class="pin-tag">Wardrobe &bull; #Ad</span>
+          <div class="pin-title">Embroidered Cotton Shirt &amp; Palazzo Set</div>
+          <p class="pin-note">Breathable terracotta cotton set with intricate border embroidery.</p>
+        </div>
+      </a>
+
+      <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="pin-card">
+        <div class="pin-img-wrap">
+          <img src="images/korean-collar-top.jpg" alt="Korean Style Collar Top" />
+        </div>
+        <div class="pin-body">
+          <span class="pin-tag">Style Staple &bull; #Ad</span>
+          <div class="pin-title">Korean Style Jacquard Knit Collar Top</div>
+          <p class="pin-note">Layered collared blouse look for brunch, college, or casual partywear.</p>
+        </div>
+      </a>
+
+      <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="pin-card">
+        <div class="pin-img-wrap">
+          <img src="images/gift-hamper-set.jpg" alt="8 Pcs Aesthetic Gift Hamper" />
+        </div>
+        <div class="pin-body">
+          <span class="pin-tag">Gifting &bull; #Ad</span>
+          <div class="pin-title">8-Piece Aesthetic Gift Hamper Set</div>
+          <p class="pin-note">Curated accessories, jewellery &amp; keepsake card ready for gifting.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="center-cta">
+      <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="btn-outline">
+        View More on Pinterest
+      </a>
+      <a href="https://whatsapp.com/channel/0029VbCjTNu3gvWjGH51pW1Y" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Get Links on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT (with Official Circular Cozy Edit Logo) -->
+  <section id="about" class="about-section">
+    <div class="about-inner">
+      <div class="about-logo-frame">
+        <img src="images/cozy-edit-logo.jpg" alt="The Cozy Edit Official Logo" />
+      </div>
+      <div class="about-copy">
+        <p class="about-eyebrow">About The Cozy Edit</p>
+        <h2>Curating the little things that make everyday life feel <span>effortlessly cozy.</span></h2>
+        <p class="about-text">
+          Welcome to The Cozy Edit! ☕🤎 We curate the most beautiful and cozy finds so you don't have to. From stylish fashion wear and wardrobe staples to warm home decor and lifestyle essentials, you'll find it all here. 👗✨
+        </p>
+        <p class="about-sig">— The Cozy Edit</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community" class="community-section">
+    <div class="community-box">
+      <p class="eyebrow">Daily Aesthetic Drops</p>
+      <h2>Never miss a <span>cozy find</span></h2>
+      <p>
+        Follow our official WhatsApp Channel and Pinterest collections for daily handpicked fashion, decor, and lifestyle recommendations.
+      </p>
+      <div class="hero-cta">
+        <a href="https://whatsapp.com/channel/0029VbCjTNu3gvWjGH51pW1Y" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Follow WhatsApp Channel
+        </a>
+        <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Follow Pinterest Profile
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFFILIATE DISCLOSURE -->
+  <div class="disclosure-wrap">
+    <div class="disclosure-note">
+      <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Links shared across The Cozy Edit website, Pinterest collections, and WhatsApp channel may be affiliate links (#Ad), which support our curation at no additional cost to you.
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">The Cozy <span>Edit</span></span>
+      <nav class="footer-nav">
+        <a href="https://pin.it/1hO6acIWv" target="_blank" rel="noopener noreferrer">Pinterest</a>
+        <a href="https://whatsapp.com/channel/0029VbCjTNu3gvWjGH51pW1Y" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:aadivarshney49@gmail.com">Contact</a>
+      </nav>
+      <span>&copy; 2026 The Cozy Edit</span>
+    </div>
   </footer>
+
 </body>
 </html>
