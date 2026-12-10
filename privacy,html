@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | The Cozy Edit</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f7f3ee;
+      color: #2d2622;
+      line-height: 1.7;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fffdfa;
+      border: 1px solid #e5dcd3;
+      border-radius: 10px;
+      padding: 36px 40px;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    h2 { font-size: 1.15rem; color: #a67c5e; margin-top: 24px; margin-bottom: 8px; }
+    p, li { color: #524842; font-size: 0.96rem; }
+    ul { padding-left: 20px; }
+    .meta { color: #73665e; font-size: 0.9rem; margin-bottom: 24px; }
+    .back { display: inline-block; margin-top: 28px; color: #a67c5e; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Privacy Policy</h1>
+    <p class="meta"><strong>The Cozy Edit</strong> &bull; Effective Date: December 10, 2026</p>
+
+    <h2>1. Overview &amp; Scope</h2>
+    <p>
+      This Privacy Policy explains how <strong>The Cozy Edit</strong> operates its website and internal content publishing application (<strong>Cozy Edit Manager</strong>). Our tools are built solely for internal brand management and publishing to our own official social media profiles.
+    </p>
+
+    <h2>2. Information We Collect</h2>
+    <p>
+      We do not require account registration on this website, and we do not collect, store, sell, or rent personally identifiable information from visitors or external Pinterest users.
+    </p>
+
+    <h2>3. Use of Pinterest API</h2>
+    <p>
+      <strong>Cozy Edit Manager</strong> connects exclusively to The Cozy Edit's own Pinterest Business account via official OAuth 2.0 authentication to schedule and publish Pins created by our team. No third-party user data is requested or stored.
+    </p>
+
+    <h2>4. Affiliate Links &amp; Third-Party Sites</h2>
+    <p>
+      As an Amazon Associate I earn from qualifying purchases. Clicking on product links may redirect you to Amazon or other merchant websites, which operate under their own privacy policies and cookie practices.
+    </p>
+
+    <h2>5. Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy, please email us at: <strong>thecozyedit.contact@gmail.com</strong>.
+    </p>
+
+    <a class="back" href="index.html">&larr; Back to The Cozy Edit Home</a>
+  </div>
+</body>
+</html>
